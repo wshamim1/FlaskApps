@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Statistics - Task Manager{% endblock %}
+
+{% block content %}
+<div class="stats-header">
+    <h1><i class="fas fa-chart-bar"></i> Task Statistics</h1>
+    <button class="btn btn-secondary" onclick="refreshStats()">
+        <i class="fas fa-sync-alt"></i> Refresh
+    </button>
+</div>
+
+<div class="stats-overview">
+    <div class="stat-card-large">
+        <div class="stat-icon total">
+            <i class="fas fa-tasks"></i>
+        </div>
+        <div class="stat-info">
+            <h2 id="totalTasks">0</h2>
+            <p>Total Tasks</p>
+        </div>
+    </div>
+</div>
+
+<div class="stats-section">
+    <h2>Tasks by Status</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon pending">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="pendingTasks">0</h3>
+                <p>Pending</p>
+            </div>
+            <div class="stat-progress">
+                <div class="progress-bar">
+                    <div id="pendingProgress" class="progress-fill pending-bg"></div>
+                </div>
+                <span id="pendingPercent" class="progress-text">0%</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon in-progress">
+                <i class="fas fa-spinner"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="inProgressTasks">0</h3>
+                <p>In Progress</p>
+            </div>
+            <div class="stat-progress">
+                <div class="progress-bar">
+                    <div id="inProgressProgress" class="progress-fill in-progress-bg"></div>
+                </div>
+                <span id="inProgressPercent" class="progress-text">0%</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon completed">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="completedTasks">0</h3>
+                <p>Completed</p>
+            </div>
+            <div class="stat-progress">
+                <div class="progress-bar">
+                    <div id="completedProgress" class="progress-fill completed-bg"></div>
+                </div>
+                <span id="completedPercent" class="progress-text">0%</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="stats-section">
+    <h2>Tasks by Priority</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon high-priority">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="highPriority">0</h3>
+                <p>High Priority</p>
+            </div>
+            <div class="stat-progress">
+                <div class="progress-bar">
+                    <div id="highProgress" class="progress-fill high-bg"></div>
+                </div>
+                <span id="highPercent" class="progress-text">0%</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon medium-priority">
+                <i class="fas fa-minus-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="mediumPriority">0</h3>
+                <p>Medium Priority</p>
+            </div>
+            <div class="stat-progress">
+                <div class="progress-bar">
+                    <div id="mediumProgress" class="progress-fill medium-bg"></div>
+                </div>
+                <span id="mediumPercent" class="progress-text">0%</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon low-priority">
+                <i class="fas fa-arrow-down"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="lowPriority">0</h3>
+                <p>Low Priority</p>
+            </div>
+            <div class="stat-progress">
+                <div class="progress-bar">
+                    <div id="lowProgress" class="progress-fill low-bg"></div>
+                </div>
+                <span id="lowPercent" class="progress-text">0%</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="stats-section">
+    <h2>Completion Rate</h2>
+    <div class="completion-chart">
+        <div class="chart-container">
+            <div class="circular-progress" id="completionCircle">
+                <div class="circle-inner">
+                    <span id="completionRate" class="percentage">0%</span>
+                    <span class="label">Completed</span>
+                </div>
+            </div>
+        </div>
+        <div class="chart-legend">
+            <div class="legend-item">
+                <span class="legend-color completed-bg"></span>
+                <span>Completed Tasks</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color pending-bg"></span>
+                <span>Remaining Tasks</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/stats.js') }}"></script>
+{% endblock %}

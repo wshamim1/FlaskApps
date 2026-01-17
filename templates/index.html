@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Task Manager{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1><i class="fas fa-tasks"></i> Welcome to Task Manager</h1>
+    <p class="hero-subtitle">Organize your tasks efficiently with our powerful task management system</p>
+    <div class="hero-buttons">
+        <a href="{{ url_for('tasks_page') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Get Started
+        </a>
+        <a href="{{ url_for('stats_page') }}" class="btn btn-secondary">
+            <i class="fas fa-chart-bar"></i> View Stats
+        </a>
+    </div>
+</div>
+
+<div class="features">
+    <h2>Features</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-plus-circle"></i>
+            </div>
+            <h3>Create Tasks</h3>
+            <p>Easily create and organize your tasks with titles, descriptions, and priorities</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-filter"></i>
+            </div>
+            <h3>Filter & Sort</h3>
+            <p>Filter tasks by status and priority to focus on what matters most</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-edit"></i>
+            </div>
+            <h3>Update Status</h3>
+            <p>Track progress by updating task status from pending to completed</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Statistics</h3>
+            <p>View detailed statistics about your tasks and productivity</p>
+        </div>
+    </div>
+</div>
+
+<div class="quick-stats">
+    <h2>Quick Overview</h2>
+    <div class="stats-grid" id="homeStats">
+        <div class="stat-card">
+            <div class="stat-icon pending">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="pendingCount">-</h3>
+                <p>Pending Tasks</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon in-progress">
+                <i class="fas fa-spinner"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="inProgressCount">-</h3>
+                <p>In Progress</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon completed">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="completedCount">-</h3>
+                <p>Completed</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon total">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="totalCount">-</h3>
+                <p>Total Tasks</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Load quick stats on page load
+    async function loadQuickStats() {
+        try {
+            const response = await fetch('/api/stats');
+            const data = await response.json();
+            
+            if (data.success) {
+                document.getElementById('pendingCount').textContent = data.stats.by_status.pending;
+                document.getElementById('inProgressCount').textContent = data.stats.by_status.in_progress;
+                document.getElementById('completedCount').textContent = data.stats.by_status.completed;
+                document.getElementById('totalCount').textContent = data.stats.total;
+            }
+        } catch (error) {
+            console.error('Error loading stats:', error);
+        }
+    }
+    
+    loadQuickStats();
+</script>
+{% endblock %}
